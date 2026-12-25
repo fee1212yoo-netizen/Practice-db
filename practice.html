@@ -1,1 +1,29 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 16px; margin: 0; background: #f8fafc; color: #0f172a; }
+    .card { background: #ffffff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    button { padding: 10px 14px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Practice</h2>
+    <p id="count">Completed: 0</p>
+    <button onclick="addOne()">Mark Done</button>
+  </div>
+  <script>
+    let count = Number(localStorage.getItem("practiceCount") || 0);
+    const el = document.getElementById("count");
+    el.textContent = "Completed: " + count;
+    function addOne() {
+      count += 1;
+      localStorage.setItem("practiceCount", String(count));
+      el.textContent = "Completed: " + count;
+    }
+  </script>
+</body>
+</html>
