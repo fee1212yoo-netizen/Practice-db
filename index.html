@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#111827" />
   <link rel="manifest" href="./manifest.json" />
-  <title>My Practice PWA</title>
+  <title>Practice App</title>
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -15,6 +15,18 @@
       height: 100dvh;
       overflow: hidden;
       background: #111827;
+      font-family: system-ui, sans-serif;
+    }
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+    }
+    .stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      width: 100%;
     }
     iframe {
       width: 100%;
@@ -23,19 +35,51 @@
       display: block;
       background: #ffffff;
     }
+    .nav {
+      display: flex;
+      gap: 8px;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      background: #111827;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .nav button {
+      flex: 1;
+      padding: 10px 8px;
+      border: 0;
+      border-radius: 8px;
+      background: #1f2937;
+      color: #f9fafb;
+      font-size: 14px;
+    }
+    .nav button.active {
+      background: #2563eb;
+    }
   </style>
 </head>
 <body>
-  <iframe
-    src="https://sites.google.com/view/dashen-bank-supperapp/full-page-embed"
-    allow="clipboard-write; encrypted-media; fullscreen"
-    loading="eager">
-  </iframe>
-
+  <div class="app">
+    <main class="stage">
+      <iframe id="embedFrame" src="./home.html"></iframe>
+    </main>
+    <nav class="nav">
+      <button class="active" data-src="./home.html">Home</button>
+      <button data-src="./practice.html">Practice</button>
+      <button data-src="./notes.html">Notes</button>
+    </nav>
+  </div>
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js");
     }
+    const frame = document.getElementById("embedFrame");
+    const buttons = document.querySelectorAll(".nav button");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        frame.src = btn.dataset.src;
+      });
+    });
   </script>
 </body>
 </html>
